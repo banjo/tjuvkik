@@ -167,7 +167,7 @@
         "last"
       ],
       "default": "urgent",
-      "description": "What the keyboard focus starts on when the glance opens. urgent: an error row, then a warning row, then a tile with \"focus\": true. last: the row it was on when the glance closed, while it's still there; otherwise as urgent."
+      "description": "What the keyboard focus starts on when the glance opens. urgent: an error or warning row in a tile with \"focus\": true, then that tile's first row, then an error or warning row anywhere. last: the row it was on when the glance closed, while it's still there; otherwise as urgent."
     },
     "jumpKey": {
       "type": "string",
@@ -328,7 +328,7 @@
           "focus": {
             "type": "boolean",
             "default": false,
-            "description": "Picked first when you open the glance and use the keyboard. Urgent rows (error, then warning) in it come first, then urgent rows elsewhere, then its first row."
+            "description": "Picked first when you open the glance and use the keyboard. Urgent rows (error, then warning) in it come first, then its first row, before urgent rows elsewhere."
           },
           "notify": {
             "anyOf": [

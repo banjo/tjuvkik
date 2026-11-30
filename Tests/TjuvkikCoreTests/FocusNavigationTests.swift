@@ -39,7 +39,9 @@ struct FocusNavigationTests {
     @Test func initialPicksUrgentRowsFirst() {
         #expect(FocusNavigation.initial(targets, focusTiles: []) == 4)
         #expect(FocusNavigation.initial(targets, focusTiles: ["a"]) == 2)
-        #expect(FocusNavigation.initial(targets, focusTiles: ["c"]) == 4)
+        // A focused tile wins over urgent rows elsewhere, even when it has none.
+        #expect(FocusNavigation.initial(targets, focusTiles: ["c"]) == 5)
+        #expect(FocusNavigation.initial(targets, focusTiles: ["c", "a"]) == 2)
         let calm = targets.map { Target(frame: $0.frame, tile: $0.tile) }
         #expect(FocusNavigation.initial(calm, focusTiles: ["c"]) == 5)
         #expect(FocusNavigation.initial(calm, focusTiles: []) == 0)

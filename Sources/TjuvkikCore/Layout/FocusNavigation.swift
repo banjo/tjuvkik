@@ -18,9 +18,9 @@ public enum FocusNavigation {
         }
     }
 
-    /// What to focus when the glance opens: the most urgent row in a focused tile, then the most
-    /// urgent anywhere, then a focused tile's first target, then the first target. `targets` are
-    /// in reading order; `focusTiles` in config order.
+    /// What to focus when the glance opens: the most urgent row in a focused tile, then a focused
+    /// tile's first target, then the most urgent anywhere, then the first target. `targets` are in
+    /// reading order; `focusTiles` in config order.
     public static func initial(_ targets: [Target], focusTiles: [String]) -> Int? {
         guard !targets.isEmpty else { return nil }
         let urgent = targets.indices.filter { targets[$0].urgency > 0 }
@@ -30,11 +30,10 @@ public enum FocusNavigation {
         for tile in focusTiles {
             if let index = mostUrgent(urgent.filter { targets[$0].tile == tile }) { return index }
         }
-        if let index = mostUrgent(urgent) { return index }
         for tile in focusTiles {
             if let index = targets.firstIndex(where: { $0.tile == tile }) { return index }
         }
-        return 0
+        return mostUrgent(urgent) ?? 0
     }
 
     /// The nearest target in `direction` from `current`, or nil at the edge. Distance along the
