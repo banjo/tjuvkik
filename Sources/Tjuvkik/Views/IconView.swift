@@ -33,10 +33,11 @@ private struct SpinnerView: View {
     let color: Color
     let theme: Theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isShown) private var isShown
 
     var body: some View {
         let side = theme.z(size * 0.95)
-        TimelineView(.animation(minimumInterval: 1 / 12, paused: reduceMotion)) { context in
+        TimelineView(.animation(minimumInterval: 1 / 12, paused: reduceMotion || !isShown)) { context in
             let step = Int(context.date.timeIntervalSinceReferenceDate * 12) % 8
             Canvas { canvas, area in
                 let center = CGPoint(x: area.width / 2, y: area.height / 2)
@@ -57,6 +58,20 @@ private struct SpinnerView: View {
     }
 }
 
+extension EnvironmentValues {
+    /// False while the glance or Spotlight is hidden, so spinners and symbol effects stop instead
+    /// of redrawing an unseen window. True elsewhere: previews and the settings window.
+    var isShown: Bool {
+        get { self[IsShownKey.self] }
+        set { self[IsShownKey.self] = newValue }
+    }
+}
+
+// `@Entry` needs SwiftUI's macro plugin, which the command line tools don't have.
+private struct IsShownKey: EnvironmentKey {
+    static var defaultValue: Bool { true }
+}
+
 private extension View {
     /// Repeats `effect` while it's on screen, or holds still with Reduce Motion on.
     @ViewBuilder
@@ -68,9 +83,10 @@ private extension View {
 private struct SymbolEffectModifier: ViewModifier {
     let effect: Icon.Effect?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isShown) private var isShown
 
     func body(content: Content) -> some View {
-        switch reduceMotion ? nil : effect {
+        switch reduceMotion || !isShown ? nil : effect {
         case nil: content
         case .pulse: content.symbolEffect(.pulse, options: .repeat(.continuous))
         case .breathe: content.symbolEffect(.breathe, options: .repeat(.continuous))

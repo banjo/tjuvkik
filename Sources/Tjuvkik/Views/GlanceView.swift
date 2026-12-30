@@ -54,6 +54,7 @@ struct GlanceView: View {
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onBackgroundClick)
         }
+        .environment(\.isShown, model.isVisible)
     }
 
     /// The bottom of the lowest tile, so the hint bar sits right under it, not under empty rows.
