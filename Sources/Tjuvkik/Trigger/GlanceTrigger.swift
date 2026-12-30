@@ -133,6 +133,9 @@ final class GlanceTrigger {
 
     private func startTap() -> Bool {
         guard tap == nil else { return true }
+        // Without the permission the tap is still made, but it only sees keys while Tjuvkik is
+        // the active app. That happens when the grant was for an earlier signature of the app.
+        guard InputMonitoring.isGranted else { return false }
         let mask = (1 << CGEventType.flagsChanged.rawValue) | (1 << CGEventType.keyDown.rawValue) | (1 << Self.systemDefined)
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
