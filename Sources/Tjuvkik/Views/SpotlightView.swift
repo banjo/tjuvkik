@@ -85,6 +85,7 @@ struct SpotlightView: View {
         .scaleEffect(model.isVisible ? 1 : 0.98, anchor: .top)
         .animation(.easeOut(duration: 0.18), value: model.isVisible)
         .environment(\.colorScheme, theme.appearance.colorScheme)
+        .environment(\.isShown, model.isVisible)
     }
 
     private func placeholder(_ list: SpotlightList) -> String {
