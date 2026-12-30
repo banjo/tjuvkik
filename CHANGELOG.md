@@ -1,5 +1,13 @@
 # tjuvkik
 
+## 0.1.8
+
+### Patch Changes
+
+- e4cc4ca: A tile with `"focus": true` is always where the keyboard starts when the glance opens, on its most urgent row or else its first. Before, an error or warning row in another tile won when the focus tile had none.
+- 294737e: Spinners and symbol effects in panels stop while the glance and Spotlight are hidden. Before, a panel with a spinner kept Tjuvkik at 30–50 % CPU with nothing on screen.
+- ea91d77: When Input Monitoring was granted to an earlier build of Tjuvkik, the menu now asks for it again. Before, fn quietly did nothing unless Tjuvkik's menu was open.
+
 ## 0.1.7
 
 ### Patch Changes
